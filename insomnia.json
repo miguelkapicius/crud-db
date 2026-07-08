@@ -1,0 +1,88 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-07-08T00:00:00.000Z",
+  "__export_source": "insomnia.manual",
+  "resources": [
+    {
+      "_id": "wrk_crud_go",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "crud-go",
+      "description": "CRUD de users - database/sql + chi"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_crud_go",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8080",
+        "user_id": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    {
+      "_id": "fld_users",
+      "_type": "request_group",
+      "parentId": "wrk_crud_go",
+      "name": "users"
+    },
+    {
+      "_id": "req_users_create",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Create user",
+      "method": "POST",
+      "url": "{{ _.base_url }}/users",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"biography\": \"Some bio\"\n}"
+      }
+    },
+    {
+      "_id": "req_users_find_all",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Find all users",
+      "method": "GET",
+      "url": "{{ _.base_url }}/users",
+      "headers": []
+    },
+    {
+      "_id": "req_users_find_by_id",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Find user by id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/users/{{ _.user_id }}",
+      "headers": []
+    },
+    {
+      "_id": "req_users_update",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Update user",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/users/{{ _.user_id }}",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"biography\": \"Updated bio\"\n}"
+      }
+    },
+    {
+      "_id": "req_users_delete",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Delete user",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/users/{{ _.user_id }}",
+      "headers": []
+    }
+  ]
+}
